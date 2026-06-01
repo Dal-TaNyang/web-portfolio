@@ -1,0 +1,1370 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+
+  <!-- 모바일 반응형 필수 코드 -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Game Developer Portfolio</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, "Noto Sans KR", sans-serif;
+      color: #e5e7eb;
+      background:
+        linear-gradient(rgba(15, 23, 42, 0.92), rgba(2, 6, 23, 0.98)),
+        repeating-linear-gradient(
+          90deg,
+          rgba(56, 189, 248, 0.035) 0px,
+          rgba(56, 189, 248, 0.035) 1px,
+          transparent 1px,
+          transparent 70px
+        ),
+        repeating-linear-gradient(
+          0deg,
+          rgba(129, 140, 248, 0.03) 0px,
+          rgba(129, 140, 248, 0.03) 1px,
+          transparent 1px,
+          transparent 70px
+        ),
+        #020617;
+      min-height: 100vh;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 20% 20%, rgba(56, 189, 248, 0.16), transparent 28%),
+        radial-gradient(circle at 80% 70%, rgba(168, 85, 247, 0.12), transparent 30%);
+      z-index: -1;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background-color: rgba(2, 6, 23, 0.86);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(56, 189, 248, 0.22);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+    }
+
+    .header-inner {
+      max-width: 1150px;
+      margin: 0 auto;
+      padding: 18px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 21px;
+      font-weight: 800;
+      color: #f8fafc;
+      letter-spacing: 0.5px;
+    }
+
+    .logo-mark {
+      width: 14px;
+      height: 14px;
+      background-color: #38bdf8;
+      box-shadow: 0 0 14px #38bdf8;
+      transform: rotate(45deg);
+    }
+
+    nav {
+      display: flex;
+      gap: 10px;
+    }
+
+    nav button {
+      border: 1px solid rgba(148, 163, 184, 0.18);
+      background-color: rgba(15, 23, 42, 0.72);
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 15px;
+      cursor: pointer;
+      color: #cbd5e1;
+      transition: all 0.2s ease;
+    }
+
+    nav button:hover,
+    nav button.active-nav {
+      background-color: rgba(56, 189, 248, 0.14);
+      border-color: rgba(56, 189, 248, 0.8);
+      color: #7dd3fc;
+      box-shadow: 0 0 16px rgba(56, 189, 248, 0.22);
+    }
+
+    main {
+      max-width: 1150px;
+      margin: 0 auto;
+      padding: 54px 24px;
+    }
+
+    .page {
+      display: none;
+      animation: fadeIn 0.35s ease-in-out;
+    }
+
+    .page.active {
+      display: block;
+    }
+
+    .hero {
+      min-height: 62vh;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 34px;
+      align-items: center;
+    }
+
+    .hero-content {
+      padding: 10px 0;
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 8px 14px;
+      margin-bottom: 20px;
+      border-radius: 999px;
+      background-color: rgba(56, 189, 248, 0.14);
+      color: #7dd3fc;
+      font-size: 14px;
+      font-weight: 800;
+      border: 1px solid rgba(125, 211, 252, 0.35);
+      box-shadow: 0 0 20px rgba(56, 189, 248, 0.12);
+    }
+
+    .title h1 {
+      min-height: 132px;
+      margin: 0;
+      font-size: 54px;
+      line-height: 1.18;
+      color: #f8fafc;
+      letter-spacing: -1px;
+    }
+
+    .cursor {
+      display: inline-block;
+      margin-left: 4px;
+      color: #38bdf8;
+      animation: blink 0.75s infinite;
+    }
+
+    .hero p {
+      margin-top: 22px;
+      font-size: 18px;
+      line-height: 1.75;
+      color: #cbd5e1;
+    }
+
+    .card {
+      position: relative;
+      background:
+        linear-gradient(145deg, rgba(30, 41, 59, 0.92), rgba(15, 23, 42, 0.88));
+      padding: 28px;
+      margin-top: 24px;
+      border-radius: 24px;
+      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.42);
+      border: 1px solid rgba(148, 163, 184, 0.16);
+      overflow: hidden;
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 22px;
+      right: 22px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(56, 189, 248, 0.9), transparent);
+    }
+
+    .mission-card h3,
+    .card h3 {
+      margin-top: 0;
+      margin-bottom: 12px;
+      color: #f8fafc;
+    }
+
+    .mission-card p,
+    .card p {
+      margin: 0;
+      line-height: 1.75;
+      color: #cbd5e1;
+    }
+
+    .steam-showcase {
+      position: relative;
+      background:
+        linear-gradient(145deg, rgba(15, 23, 42, 0.96), rgba(30, 41, 59, 0.88));
+      border: 1px solid rgba(56, 189, 248, 0.22);
+      border-radius: 28px;
+      padding: 22px;
+      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.42);
+      overflow: hidden;
+    }
+
+    .steam-showcase::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 24px;
+      right: 24px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(125, 211, 252, 0.9), transparent);
+    }
+
+    .steam-showcase-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+
+    .steam-showcase-header h3 {
+      margin: 0;
+      font-size: 22px;
+      color: #f8fafc;
+    }
+
+    .steam-badge {
+      padding: 7px 10px;
+      border-radius: 999px;
+      background-color: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      color: #7dd3fc;
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .steam-window {
+      overflow: hidden;
+      border-radius: 22px;
+      border: 1px solid rgba(148, 163, 184, 0.16);
+      background-color: rgba(2, 6, 23, 0.88);
+    }
+
+    .steam-track {
+      display: flex;
+      transition: transform 0.65s ease;
+    }
+
+    .steam-slide {
+      min-width: 100%;
+    }
+
+    .steam-card {
+      display: block;
+      text-decoration: none;
+      color: inherit;
+      background-color: rgba(15, 23, 42, 0.95);
+      transition: all 0.2s ease;
+    }
+
+    .steam-card:hover {
+      filter: brightness(1.08);
+    }
+
+    .steam-card img {
+      width: 100%;
+      height: 205px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .steam-info {
+      padding: 18px;
+      background:
+        linear-gradient(180deg, rgba(30, 41, 59, 0.96), rgba(15, 23, 42, 0.98));
+    }
+
+    .steam-info strong {
+      display: block;
+      margin-bottom: 8px;
+      color: #f8fafc;
+      font-size: 20px;
+    }
+
+    .steam-info p {
+      margin: 0 0 14px;
+      color: #94a3b8;
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    .steam-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .steam-genre {
+      color: #cbd5e1;
+      font-size: 13px;
+    }
+
+    .steam-link {
+      padding: 7px 11px;
+      border-radius: 999px;
+      background-color: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      color: #7dd3fc;
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .steam-dots {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 16px;
+    }
+
+    .steam-dots button {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      border: none;
+      background-color: rgba(148, 163, 184, 0.4);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .steam-dots button.active-steam-dot {
+      width: 28px;
+      border-radius: 999px;
+      background-color: #38bdf8;
+      box-shadow: 0 0 14px rgba(56, 189, 248, 0.55);
+    }
+
+    h2 {
+      margin-top: 0;
+      margin-bottom: 22px;
+      font-size: 36px;
+      color: #f8fafc;
+    }
+
+    h3 {
+      color: #f8fafc;
+    }
+
+    p {
+      line-height: 1.75;
+      color: #cbd5e1;
+    }
+
+    .section-intro {
+      max-width: 760px;
+      margin-bottom: 26px;
+      color: #cbd5e1;
+    }
+
+    .profile-box {
+      display: grid;
+      grid-template-columns: 300px 1fr;
+      gap: 36px;
+      align-items: center;
+      background:
+        linear-gradient(145deg, rgba(30, 41, 59, 0.92), rgba(15, 23, 42, 0.86));
+      padding: 36px;
+      border-radius: 28px;
+      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.42);
+      border: 1px solid rgba(148, 163, 184, 0.16);
+    }
+
+    .profile-side {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .profile-frame {
+      width: 230px;
+      padding: 12px;
+      border-radius: 999px;
+      background:
+        linear-gradient(145deg, rgba(56, 189, 248, 0.28), rgba(168, 85, 247, 0.12)),
+        rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(125, 211, 252, 0.32);
+      box-shadow:
+        0 18px 38px rgba(0, 0, 0, 0.48),
+        0 0 30px rgba(56, 189, 248, 0.12);
+    }
+
+    .profile-frame img {
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      object-fit: cover;
+      object-position: center 20%;
+      display: block;
+      border-radius: 999px;
+      background-color: #f8fafc;
+    }
+
+    .profile-caption {
+      margin-top: 14px;
+      text-align: center;
+      color: #94a3b8;
+      font-size: 14px;
+      letter-spacing: 0.5px;
+    }
+
+    .info-list {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      margin-top: 24px;
+    }
+
+    .info-item {
+      background-color: rgba(15, 23, 42, 0.76);
+      padding: 16px;
+      border-radius: 16px;
+      border: 1px solid rgba(148, 163, 184, 0.14);
+      color: #cbd5e1;
+    }
+
+    .info-item strong {
+      display: block;
+      margin-bottom: 6px;
+      color: #7dd3fc;
+    }
+
+    .slider-area {
+      margin-top: 26px;
+      background:
+        linear-gradient(145deg, rgba(30, 41, 59, 0.92), rgba(15, 23, 42, 0.86));
+      border: 1px solid rgba(148, 163, 184, 0.16);
+      border-radius: 28px;
+      padding: 24px;
+      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.42);
+      overflow: hidden;
+    }
+
+    .slider-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    .slider-header h3 {
+      margin: 0;
+      font-size: 24px;
+    }
+
+    .slider-controls {
+      display: flex;
+      gap: 10px;
+    }
+
+    .slider-controls button {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: 1px solid rgba(56, 189, 248, 0.42);
+      background-color: rgba(15, 23, 42, 0.9);
+      color: #7dd3fc;
+      font-size: 20px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .slider-controls button:hover {
+      background-color: rgba(56, 189, 248, 0.16);
+      box-shadow: 0 0 18px rgba(56, 189, 248, 0.18);
+    }
+
+    .slider-window {
+      overflow: hidden;
+      border-radius: 22px;
+    }
+
+    .slider-track {
+      display: flex;
+      transition: transform 0.45s ease;
+    }
+
+    .slide {
+      min-width: calc(100% / 3);
+      padding: 0 9px;
+    }
+
+    .photo-card {
+      height: 100%;
+      background-color: rgba(15, 23, 42, 0.9);
+      border-radius: 22px;
+      overflow: hidden;
+      border: 1px solid rgba(148, 163, 184, 0.16);
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.34);
+    }
+
+    .photo-card img {
+      width: 100%;
+      height: 280px;
+      object-fit: cover;
+      display: block;
+      filter: brightness(0.92) contrast(1.04) saturate(0.98);
+    }
+
+    .castle-photo {
+      object-position: center 1%;
+    }
+
+    .slider-dots {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 20px;
+    }
+
+    .slider-dots button {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      border: none;
+      background-color: rgba(148, 163, 184, 0.4);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .slider-dots button.active-dot {
+      width: 28px;
+      border-radius: 999px;
+      background-color: #38bdf8;
+      box-shadow: 0 0 14px rgba(56, 189, 248, 0.55);
+    }
+
+    .project-area {
+      margin-top: 34px;
+      background:
+        linear-gradient(145deg, rgba(15, 23, 42, 0.94), rgba(30, 41, 59, 0.88));
+      border: 1px solid rgba(56, 189, 248, 0.22);
+      border-radius: 28px;
+      padding: 28px;
+      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.42);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .project-area::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 24px;
+      right: 24px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(125, 211, 252, 0.9), transparent);
+    }
+
+    .project-label {
+      display: inline-block;
+      padding: 7px 12px;
+      margin-bottom: 16px;
+      border-radius: 999px;
+      background-color: rgba(129, 140, 248, 0.14);
+      color: #c4b5fd;
+      font-size: 13px;
+      font-weight: 800;
+      border: 1px solid rgba(196, 181, 253, 0.32);
+    }
+
+    .project-content {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 24px;
+      align-items: center;
+    }
+
+    .project-text h3 {
+      margin: 0 0 12px;
+      font-size: 26px;
+      color: #f8fafc;
+    }
+
+    .project-text p {
+      margin: 0 0 18px;
+      color: #cbd5e1;
+    }
+
+    .project-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 18px;
+    }
+
+    .project-tags span {
+      padding: 7px 10px;
+      border-radius: 999px;
+      background-color: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      color: #7dd3fc;
+      font-size: 13px;
+    }
+
+    .project-buttons {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 22px;
+    }
+
+    .project-button {
+      display: inline-block;
+      padding: 12px 18px;
+      border-radius: 999px;
+      text-decoration: none;
+      font-weight: 800;
+      color: #020617;
+      background: linear-gradient(90deg, #38bdf8, #818cf8);
+      box-shadow: 0 0 20px rgba(56, 189, 248, 0.24);
+      transition: all 0.2s ease;
+    }
+
+    .project-button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 0 26px rgba(56, 189, 248, 0.36);
+    }
+
+    .project-preview {
+      border-radius: 22px;
+      background:
+        linear-gradient(145deg, rgba(2, 6, 23, 0.96), rgba(15, 23, 42, 0.9));
+      border: 1px solid rgba(148, 163, 184, 0.18);
+      padding: 22px;
+      min-height: 220px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      box-shadow: inset 0 0 30px rgba(56, 189, 248, 0.04);
+    }
+
+    .preview-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 22px;
+      color: #94a3b8;
+      font-size: 13px;
+    }
+
+    .preview-screen {
+      border-radius: 18px;
+      padding: 24px;
+      background:
+        radial-gradient(circle at 25% 30%, rgba(56, 189, 248, 0.18), transparent 34%),
+        radial-gradient(circle at 70% 70%, rgba(168, 85, 247, 0.16), transparent 35%),
+        rgba(15, 23, 42, 0.98);
+      border: 1px solid rgba(56, 189, 248, 0.18);
+      text-align: center;
+    }
+
+    .preview-screen strong {
+      display: block;
+      margin-bottom: 10px;
+      font-size: 20px;
+      color: #f8fafc;
+    }
+
+    .preview-screen span {
+      color: #7dd3fc;
+      font-size: 14px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 30px;
+      color: #94a3b8;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes blink {
+      0%, 45% {
+        opacity: 1;
+      }
+
+      46%, 100% {
+        opacity: 0;
+      }
+    }
+
+    @media screen and (max-width: 900px) {
+      .hero {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+
+      .steam-showcase {
+        max-width: 560px;
+        width: 100%;
+        margin: 0 auto;
+      }
+
+      .slide {
+        min-width: 50%;
+      }
+
+      .project-content {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media screen and (max-width: 768px) {
+      .header-inner {
+        flex-direction: column;
+        gap: 14px;
+      }
+
+      nav {
+        width: 100%;
+        justify-content: center;
+      }
+
+      nav button {
+        flex: 1;
+        padding: 10px 8px;
+      }
+
+      main {
+        padding: 34px 18px;
+      }
+
+      .title h1 {
+        min-height: 96px;
+        font-size: 36px;
+      }
+
+      h2 {
+        font-size: 30px;
+      }
+
+      .hero {
+        min-height: 55vh;
+      }
+
+      .steam-card img {
+        height: 190px;
+      }
+
+      .steam-info strong {
+        font-size: 18px;
+      }
+
+      .profile-box {
+        grid-template-columns: 1fr;
+        text-align: center;
+        padding: 24px;
+      }
+
+      .profile-frame {
+        width: 210px;
+      }
+
+      .info-list {
+        grid-template-columns: 1fr;
+        text-align: left;
+      }
+
+      .slider-header {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .slider-controls {
+        width: 100%;
+        justify-content: flex-end;
+      }
+
+      .slide {
+        min-width: 100%;
+        padding: 0;
+      }
+
+      .photo-card img {
+        height: 260px;
+      }
+
+      .project-area {
+        padding: 22px;
+      }
+
+      .project-text h3 {
+        font-size: 23px;
+      }
+
+      .project-buttons {
+        flex-direction: column;
+      }
+
+      .project-button {
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="header-inner">
+      <div class="logo">
+        <span class="logo-mark"></span>
+        Game Dev Portfolio
+      </div>
+
+      <nav>
+        <button class="nav-btn active-nav" onclick="showPage('home', this)">Home</button>
+        <button class="nav-btn" onclick="showPage('about', this)">About</button>
+        <button class="nav-btn" onclick="showPage('hobby', this)">Hobby</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Home -->
+    <section id="home" class="page active">
+      <div class="hero">
+        <div class="hero-content">
+          <span class="tag">GAME PLANNING & DEVELOPMENT</span>
+
+          <div class="title">
+            <h1><span id="typingText"></span><span class="cursor">|</span></h1>
+          </div>
+
+          <p>
+            게임을 단순히 플레이하는 것을 넘어,
+            사람들이 몰입할 수 있는 세계와 경험을 직접 만들어보고 싶습니다.
+            이 홈페이지는 게임 기획 및 개발자를 목표로 공부하며 만든 개인 홈페이지입니다.
+          </p>
+
+          <div class="card mission-card">
+            <h3>MAIN QUEST : 나의 목표</h3>
+            <p>
+              재미있는 아이디어를 직접 기획하고,
+              그것을 실제로 구현할 수 있는 게임 개발자가 되는 것.
+            </p>
+          </div>
+        </div>
+
+        <aside class="steam-showcase">
+          <div class="steam-showcase-header">
+            <h3>FAVORITE GAMES</h3>
+            <span class="steam-badge">Steam</span>
+          </div>
+
+          <div class="steam-window">
+            <div class="steam-track" id="steamTrack">
+              <div class="steam-slide">
+                <a class="steam-card" href="https://store.steampowered.com/app/359550/Tom_Clancys_Rainbow_Six_Siege/" target="_blank">
+                  <img src="https://cdn.akamai.steamstatic.com/steam/apps/359550/header.jpg" alt="Rainbow Six Siege">
+                  <div class="steam-info">
+                    <strong>Rainbow Six Siege</strong>
+                    <p>전략적인 판단과 팀플레이가 인상 깊었던 전술 FPS 게임입니다.</p>
+                    <div class="steam-meta">
+                      <span class="steam-genre">Tactical FPS</span>
+                      <span class="steam-link">View on Steam</span>
+                    </div>
+                  </div>
+                </a>
+              </div>
+
+              <div class="steam-slide">
+                <a class="steam-card" href="https://store.steampowered.com/app/1623730/Palworld/" target="_blank">
+                  <img src="https://cdn.akamai.steamstatic.com/steam/apps/1623730/header.jpg" alt="Palworld">
+                  <div class="steam-info">
+                    <strong>Palworld</strong>
+                    <p>수집, 생존, 제작 요소가 결합된 자유도 높은 게임입니다.</p>
+                    <div class="steam-meta">
+                      <span class="steam-genre">Survival Crafting</span>
+                      <span class="steam-link">View on Steam</span>
+                    </div>
+                  </div>
+                </a>
+              </div>
+
+              <div class="steam-slide">
+                <a class="steam-card" href="https://store.steampowered.com/app/1943950/Escape_the_Backrooms/" target="_blank">
+                  <img src="https://cdn.akamai.steamstatic.com/steam/apps/1943950/header.jpg" alt="Escape the Backrooms">
+                  <div class="steam-info">
+                    <strong>Escape the Backrooms</strong>
+                    <p>공포 분위기와 협동 플레이의 긴장감이 기억에 남는 게임입니다.</p>
+                    <div class="steam-meta">
+                      <span class="steam-genre">Co-op Horror</span>
+                      <span class="steam-link">View on Steam</span>
+                    </div>
+                  </div>
+                </a>
+              </div>
+
+              <div class="steam-slide">
+                <a class="steam-card" href="https://store.steampowered.com/app/105600/Terraria/" target="_blank">
+                  <img src="https://cdn.akamai.steamstatic.com/steam/apps/105600/header.jpg" alt="Terraria">
+                  <div class="steam-info">
+                    <strong>Terraria</strong>
+                    <p>탐험, 제작, 전투, 성장 요소가 조화롭게 어우러진 샌드박스 게임입니다.</p>
+                    <div class="steam-meta">
+                      <span class="steam-genre">Sandbox Adventure</span>
+                      <span class="steam-link">View on Steam</span>
+                    </div>
+                  </div>
+                </a>
+              </div>
+
+              <div class="steam-slide">
+                <a class="steam-card" href="https://store.steampowered.com/app/294100/RimWorld/" target="_blank">
+                  <img src="https://cdn.akamai.steamstatic.com/steam/apps/294100/header.jpg" alt="RimWorld">
+                  <div class="steam-info">
+                    <strong>RimWorld</strong>
+                    <p>식민지 운영과 예측할 수 없는 사건 전개가 인상적인 시뮬레이션 게임입니다.</p>
+                    <div class="steam-meta">
+                      <span class="steam-genre">Colony Sim</span>
+                      <span class="steam-link">View on Steam</span>
+                    </div>
+                  </div>
+                </a>
+              </div>
+
+              <div class="steam-slide">
+                <a class="steam-card" href="https://store.steampowered.com/app/1147560/Skul_The_Hero_Slayer/" target="_blank">
+                  <img src="https://cdn.akamai.steamstatic.com/steam/apps/1147560/header.jpg" alt="Skul: The Hero Slayer">
+                  <div class="steam-info">
+                    <strong>Skul: The Hero Slayer</strong>
+                    <p>빠른 액션과 캐릭터 교체 시스템이 매력적인 로그라이트 액션 게임입니다.</p>
+                    <div class="steam-meta">
+                      <span class="steam-genre">Roguelite Action</span>
+                      <span class="steam-link">View on Steam</span>
+                    </div>
+                  </div>
+                </a>
+              </div>
+
+              <div class="steam-slide">
+                <a class="steam-card" href="https://store.steampowered.com/app/1562700/SANABI/" target="_blank">
+                  <img src="https://cdn.akamai.steamstatic.com/steam/apps/1562700/header.jpg" alt="SANABI">
+                  <div class="steam-info">
+                    <strong>SANABI</strong>
+                    <p>속도감 있는 이동과 강한 연출, 감정적인 서사가 기억에 남는 액션 플랫폼 게임입니다.</p>
+                    <div class="steam-meta">
+                      <span class="steam-genre">Action Platformer</span>
+                      <span class="steam-link">View on Steam</span>
+                    </div>
+                  </div>
+                </a>
+              </div>
+
+              <div class="steam-slide">
+                <a class="steam-card" href="https://store.steampowered.com/app/2868840/Slay_the_Spire_2/" target="_blank">
+                  <img src="https://cdn.akamai.steamstatic.com/steam/apps/2868840/header.jpg" alt="Slay the Spire 2">
+                  <div class="steam-info">
+                    <strong>Slay the Spire 2</strong>
+                    <p>덱 구성과 선택의 누적이 중요한 전략적인 카드 로그라이크 게임입니다.</p>
+                    <div class="steam-meta">
+                      <span class="steam-genre">Deckbuilding Roguelike</span>
+                      <span class="steam-link">View on Steam</span>
+                    </div>
+                  </div>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <div class="steam-dots">
+            <button class="steam-dot active-steam-dot" onclick="goToSteamSlide(0)" aria-label="1번 게임"></button>
+            <button class="steam-dot" onclick="goToSteamSlide(1)" aria-label="2번 게임"></button>
+            <button class="steam-dot" onclick="goToSteamSlide(2)" aria-label="3번 게임"></button>
+            <button class="steam-dot" onclick="goToSteamSlide(3)" aria-label="4번 게임"></button>
+            <button class="steam-dot" onclick="goToSteamSlide(4)" aria-label="5번 게임"></button>
+            <button class="steam-dot" onclick="goToSteamSlide(5)" aria-label="6번 게임"></button>
+            <button class="steam-dot" onclick="goToSteamSlide(6)" aria-label="7번 게임"></button>
+            <button class="steam-dot" onclick="goToSteamSlide(7)" aria-label="8번 게임"></button>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section id="about" class="page">
+      <h2>About Me</h2>
+
+      <div class="profile-box">
+        <div class="profile-side">
+          <div class="profile-frame">
+            <img src="images/profile.jpg" alt="내 프로필 이미지">
+          </div>
+
+          <div class="profile-caption">
+            GAME DEVELOPER IN PROGRESS
+          </div>
+        </div>
+
+        <div>
+          <h3>자기소개</h3>
+
+          <p>
+            안녕하세요. 저는 게임 기획 및 개발자를 목표로 공부하고 있는 문규성입니다.
+            게임 속 세계관, 캐릭터, 규칙, 플레이 방식이 하나로 어우러져
+            하나의 경험을 만들어낸다는 점에 큰 매력을 느끼고 있습니다.
+          </p>
+
+          <p>
+            저는 좋은 게임은 단순한 아이디어만으로 완성되지 않는다고 생각합니다.
+            재미있는 기획이 실제 플레이 경험으로 이어지기 위해서는 구현 능력도 함께 필요하기 때문에,
+            게임 기획과 프로그래밍을 함께 공부하고 있습니다.
+          </p>
+
+          <p>
+            앞으로는 기획력과 개발 능력을 함께 키워,
+            플레이어가 몰입할 수 있는 게임을 직접 만들어보고 싶습니다.
+            작은 결과물부터 꾸준히 완성해가며 저만의 경험을 쌓는 것이 현재의 목표입니다.
+          </p>
+
+          <div class="info-list">
+            <div class="info-item">
+              <strong>Interest</strong>
+              게임 기획과 게임 개발
+            </div>
+
+            <div class="info-item">
+              <strong>Learning</strong>
+              C / C#
+            </div>
+
+            <div class="info-item">
+              <strong>Goal</strong>
+              직접 기획하고 구현하는 게임 개발자
+            </div>
+
+            <div class="info-item">
+              <strong>Strength</strong>
+              아이디어를 구체화하고 결과물로 만드는 태도
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Hobby -->
+    <section id="hobby" class="page">
+      <h2>Hobby & Portfolio</h2>
+
+      <p class="section-intro">
+        저는 게임 플레이, 사진 찍기, 이야기 구상에 관심이 있습니다.
+        아래는 직접 찍은 사진들로 게임의 분위기, 배경, 세계관을 상상하는 데 좋은 영감이 되기도 합니다.
+      </p>
+
+      <div class="slider-area">
+        <div class="slider-header">
+          <h3>Inspiration Gallery</h3>
+
+          <div class="slider-controls">
+            <button onclick="moveSlide(-1)" aria-label="이전 사진">‹</button>
+            <button onclick="moveSlide(1)" aria-label="다음 사진">›</button>
+          </div>
+        </div>
+
+        <div class="slider-window">
+          <div class="slider-track" id="sliderTrack">
+            <div class="slide">
+              <div class="photo-card">
+                <img src="images/photo1.jpg" alt="숲과 물가 사진">
+              </div>
+            </div>
+
+            <div class="slide">
+              <div class="photo-card">
+                <img src="images/photo2.jpg" alt="해안 절벽 사진">
+              </div>
+            </div>
+
+            <div class="slide">
+              <div class="photo-card">
+                <img src="images/photo3.jpg" alt="붉은 노을 사진">
+              </div>
+            </div>
+
+            <div class="slide">
+              <div class="photo-card">
+                <img src="images/photo4.jpg" alt="성 건축물과 반영 사진" class="castle-photo">
+              </div>
+            </div>
+
+            <div class="slide">
+              <div class="photo-card">
+                <img src="images/photo5.jpg" alt="도시 거리 사진">
+              </div>
+            </div>
+
+            <div class="slide">
+              <div class="photo-card">
+                <img src="images/photo6.jpg" alt="도시 야경 사진">
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="slider-dots" id="galleryDots"></div>
+      </div>
+
+      <div class="project-area">
+        <span class="project-label">TEXT ADVENTURE RPG</span>
+
+        <div class="project-content">
+          <div class="project-text">
+            <h3>Undeeded</h3>
+
+            <p>
+              Twine과 SugarCube를 활용하여 제작한 웹 기반 텍스트 어드벤처 RPG입니다.
+              플레이어는 선택지를 따라 이야기를 진행하며, 상황에 맞는 판단을 통해
+              게임 속 흐름을 직접 만들어가게 됩니다.
+            </p>
+
+            <p>
+              단순히 이야기를 읽는 것에서 끝나는 것이 아니라,
+              무기, 장비, 스태미나와 같은 요소를 통해 플레이어의 상태와 선택이
+              진행에 영향을 주는 구조를 목표로 제작했습니다.
+            </p>
+
+            <p>
+              이 프로젝트를 통해 게임의 스토리 흐름, 선택지 구성, 플레이어 정보 관리,
+              그리고 웹 환경에서 동작하는 게임 구조를 직접 설계해보았습니다.
+            </p>
+
+            <div class="project-tags">
+              <span>Twine</span>
+              <span>SugarCube</span>
+              <span>Text Adventure</span>
+              <span>RPG</span>
+              <span>Web Game</span>
+            </div>
+
+            <div class="project-buttons">
+              <a class="project-button" href="game/Undeeded.html" target="_blank">Undeeded 플레이하기</a>
+            </div>
+          </div>
+
+          <div class="project-preview">
+            <div class="preview-top">
+              <span>PROJECT PREVIEW</span>
+              <span>PLAYABLE</span>
+            </div>
+
+            <div class="preview-screen">
+              <strong>Undeeded</strong>
+              <span>Text Adventure RPG</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2026 Game Dev Portfolio</p>
+  </footer>
+
+  <script>
+    const typingContent = "Hello, I’m a Game Developer.";
+    const typingText = document.getElementById("typingText");
+    let textIdx = 0;
+
+    function typing() {
+      const currentText = typingContent.slice(0, textIdx);
+      typingText.textContent = currentText;
+      textIdx++;
+
+      if (textIdx > typingContent.length + 12) {
+        textIdx = 0;
+      }
+    }
+
+    setInterval(typing, 120);
+
+    function showPage(pageId, clickedButton) {
+      const pages = document.querySelectorAll(".page");
+      const navButtons = document.querySelectorAll(".nav-btn");
+
+      pages.forEach(function(page) {
+        page.classList.remove("active");
+      });
+
+      navButtons.forEach(function(button) {
+        button.classList.remove("active-nav");
+      });
+
+      const selectedPage = document.getElementById(pageId);
+
+      if (selectedPage) {
+        selectedPage.classList.add("active");
+      }
+
+      if (clickedButton) {
+        clickedButton.classList.add("active-nav");
+      }
+    }
+
+    let steamIndex = 0;
+    const steamTotal = 8;
+
+    function updateSteamSlider() {
+      const steamTrack = document.getElementById("steamTrack");
+      const steamDots = document.querySelectorAll(".steam-dot");
+
+      steamTrack.style.transform = "translateX(-" + (steamIndex * 100) + "%)";
+
+      steamDots.forEach(function(dot) {
+        dot.classList.remove("active-steam-dot");
+      });
+
+      if (steamDots[steamIndex]) {
+        steamDots[steamIndex].classList.add("active-steam-dot");
+      }
+    }
+
+    function goToSteamSlide(index) {
+      steamIndex = index;
+      updateSteamSlider();
+    }
+
+    function nextSteamSlide() {
+      steamIndex++;
+
+      if (steamIndex >= steamTotal) {
+        steamIndex = 0;
+      }
+
+      updateSteamSlider();
+    }
+
+    setInterval(nextSteamSlide, 4000);
+
+    let slideIndex = 0;
+    const galleryTotalSlides = 6;
+
+    function getVisibleSlideCount() {
+      if (window.innerWidth <= 768) {
+        return 1;
+      }
+
+      if (window.innerWidth <= 900) {
+        return 2;
+      }
+
+      return 3;
+    }
+
+    function getMaxSlideIndex() {
+      const visibleCount = getVisibleSlideCount();
+      return galleryTotalSlides - visibleCount;
+    }
+
+    function createGalleryDots() {
+      const dotsContainer = document.getElementById("galleryDots");
+      const maxIndex = getMaxSlideIndex();
+
+      dotsContainer.innerHTML = "";
+
+      for (let i = 0; i <= maxIndex; i++) {
+        const dot = document.createElement("button");
+
+        dot.className = "dot";
+        dot.setAttribute("aria-label", (i + 1) + "번 슬라이드");
+        dot.onclick = function() {
+          goToSlide(i);
+        };
+
+        dotsContainer.appendChild(dot);
+      }
+    }
+
+    function updateSlider() {
+      const track = document.getElementById("sliderTrack");
+      const dots = document.querySelectorAll(".dot");
+      const visibleCount = getVisibleSlideCount();
+      const maxIndex = getMaxSlideIndex();
+
+      if (slideIndex > maxIndex) {
+        slideIndex = maxIndex;
+      }
+
+      if (slideIndex < 0) {
+        slideIndex = 0;
+      }
+
+      const movePercent = slideIndex * (100 / visibleCount);
+      track.style.transform = "translateX(-" + movePercent + "%)";
+
+      dots.forEach(function(dot) {
+        dot.classList.remove("active-dot");
+      });
+
+      if (dots[slideIndex]) {
+        dots[slideIndex].classList.add("active-dot");
+      }
+    }
+
+    function moveSlide(direction) {
+      const maxIndex = getMaxSlideIndex();
+
+      slideIndex += direction;
+
+      if (slideIndex < 0) {
+        slideIndex = maxIndex;
+      }
+
+      if (slideIndex > maxIndex) {
+        slideIndex = 0;
+      }
+
+      updateSlider();
+    }
+
+    function goToSlide(index) {
+      slideIndex = index;
+      updateSlider();
+    }
+
+    window.addEventListener("resize", function() {
+      createGalleryDots();
+      updateSlider();
+    });
+
+    updateSteamSlider();
+    createGalleryDots();
+    updateSlider();
+  </script>
+</body>
+</html>
